@@ -33,3 +33,18 @@ body { width: 320px; margin: 0 auto; font-family: futura-light, sans-serif; colo
 .blok .k { position: static; display: inline-flex; padding: 0 22px; height: 50px; }
 
 .vervolg { font: 12px/1.4 Arial, sans-serif; color: #555; background: #f7f2f2; text-align: center; padding: 10px 12px 40px; }
+
+/* Kop en menu op de gsm, zoals in Wix (na het herstel van het menu) */
+.kop { position: relative; height: 71px; border-top: 3px solid rgb(162,213,186); background: rgb(249,246,246); }
+.kop h1 { position: absolute; left: 15px; top: 7px; width: 295px; font-weight: normal; font-size: 37px; line-height: 37px; text-align: center; color: rgb(30,30,30); }
+.burger { position: absolute; left: 261px; top: 16px; width: 50px; height: 50px; background: none; border: 0; padding: 0; cursor: pointer; z-index: 30; }
+.burger span { position: absolute; left: 14px; width: 22px; height: 2px; background: rgb(30,30,30); transition: transform .2s, opacity .2s; }
+.burger span:nth-child(1) { top: 15px; } .burger span:nth-child(2) { top: 24px; } .burger span:nth-child(3) { top: 33px; }
+.menu-open .burger span:nth-child(1) { transform: translateY(9px) rotate(-45deg); }
+.menu-open .burger span:nth-child(2) { opacity: 0; }
+.menu-open .burger span:nth-child(3) { transform: translateY(-9px) rotate(45deg); }
+.menu { display: none; position: fixed; top: 0; bottom: 0; left: 50%; width: 320px; margin-left: -160px; background: rgb(247,242,242); z-index: 20; }
+.menu-open .menu { display: block; }
+.menu nav { position: absolute; left: 66px; width: 188px; }
+.menu a { display: flex; height: 56px; align-items: center; justify-content: center; font-size: 20px; color: rgb(30,30,30); text-decoration: none; }
+.menu a.hier { color: rgb(84,83,83); }
