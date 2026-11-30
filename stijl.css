@@ -1,41 +1,35 @@
-:root { --zalm: #f2ae8e; --tekst: #2e2a28; --knop: #f4f0ee; --knoptekst: #5b5653; }
+/* Maten, kleuren en lettertype overgenomen uit de gsm-weergave van de Wix-editor (30 november 2026). De site is 320 px breed, zoals bij Wix. */
+@font-face { font-family: futura-light; src: url("https://static.parastorage.com/fonts/v2/8e5b5cbc-6ad9-49f7-aee7-4e5133c3ee4d/v1/futura-lt-w01-light.woff2") format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+110, U+131; }
+@font-face { font-family: futura-light; src: url("https://static.parastorage.com/fonts/v2/8e5b5cbc-6ad9-49f7-aee7-4e5133c3ee4d/v1/futura-lt-w05-light.woff2") format("woff2"); unicode-range: U+100-10F, U+111-12B, U+12E-130, U+132-137, U+139-149, U+14C-151, U+154-15F, U+162-177, U+179-17C, U+218-21B; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { background: #ddd; }
-body { max-width: 430px; margin: 0 auto; font-family: 'Jost', sans-serif; font-weight: 300; color: var(--tekst); background: var(--zalm); min-height: 100vh; }
-a { color: inherit; text-decoration: none; }
+body { width: 320px; margin: 0 auto; font-family: futura-light, sans-serif; color: rgb(30,30,30); background: rgb(244,177,145); }
 
-.label { position: sticky; top: 0; z-index: 10; background: #2e2a28; color: #fff; font-size: 14px; padding: 8px 10px; display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
-.label span { opacity: .85; }
-.label a { border: 1px solid #fff; border-radius: 14px; padding: 3px 12px; }
+.label { position: sticky; top: 0; z-index: 10; background: #2e2a28; color: #fff; font: 12px/1.3 Arial, sans-serif; padding: 6px 6px; display: flex; gap: 6px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.label a { color: #fff; text-decoration: none; border: 1px solid #fff; border-radius: 12px; padding: 2px 10px; }
 .label a.actief { background: #fff; color: #2e2a28; }
+.noot { background: #f7f2f2; font: 12px/1.4 Arial, sans-serif; color: #555; padding: 8px 12px; text-align: center; }
 
-header { background: #f4f0ee; border-top: 4px solid #a9d4c0; display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
-header h1 { font-weight: 300; font-size: 37px; letter-spacing: 1px; }
-.burger { width: 26px; } .burger span { display: block; height: 2px; background: var(--tekst); margin: 6px 0; }
+.sectie { position: relative; }
+.intro { position: absolute; left: 20px; top: 20px; width: 280px; font-size: 30px; line-height: 30px; text-align: center; }
 
-.intro { padding: 36px 22px 30px; text-align: center; font-size: 26px; line-height: 1.25; }
+/* Versie 1: de slideshow zoals in Wix */
+.show { position: absolute; left: 0; top: 270px; width: 320px; height: 445px; overflow: hidden; background: rgb(244,177,145); }
+.dia { position: absolute; inset: 0; display: none; }
+.dia.zichtbaar { display: block; }
+.dia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .48; }
+.dia .t { position: absolute; color: #fff; font-size: 22px; line-height: 22px; text-align: center; }
+.dia .k, .blok .k { position: absolute; background: rgb(247,242,242); display: flex; align-items: center; justify-content: center; font-size: 16px; letter-spacing: 1.6px; color: rgb(30,30,30); }
+.pijl { position: absolute; top: 198px; width: 24px; height: 50px; background: none; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.pijl svg { width: 21px; height: 41px; fill: #fff; stroke: #fff; stroke-width: 1px; }
+.pijl.links { left: 22px; } .pijl.rechts { left: 274px; } .pijl.rechts svg { transform: scaleX(-1); }
+.bol { position: absolute; top: 416px; width: 10px; height: 10px; border-radius: 50%; background: rgb(247,242,242); border: 0; padding: 0; cursor: pointer; }
 
-.knop { display: inline-block; background: var(--knop); color: var(--knoptekst); border: 1px solid #6d6764; padding: 12px 22px; font-size: 16px; letter-spacing: 2px; }
+/* Versie 2: de drie aanbiedingen onder elkaar */
+.blokken { padding-top: 270px; width: 320px; }
+.blok { position: relative; text-align: center; padding-bottom: 36px; }
+.blok img { display: block; width: 320px; height: 220px; object-fit: cover; }
+.blok p { font-size: 22px; line-height: 26px; margin: 20px 20px 18px; }
+.blok .k { position: static; display: inline-flex; padding: 0 22px; height: 50px; }
 
-/* Versie 1: slideshow */
-.show { position: relative; height: 400px; overflow: hidden; touch-action: pan-y; }
-.dia { position: absolute; inset: 0; opacity: 0; transition: opacity .5s; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 26px 22px 46px; text-align: center; color: #fff; isolation: isolate; }
-.dia.zichtbaar { opacity: 1; }
-.dia img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
-.dia::before { content: ""; position: absolute; inset: 0; background: rgba(242,174,142,.35); z-index: -1; }
-.dia p { font-size: 22px; line-height: 1.25; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
-.pijl { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 60px; background: none; border: 0; cursor: pointer; z-index: 2; }
-.pijl::after { content: ""; position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; border: solid #fff; border-width: 0 0 2px 2px; }
-.pijl.links { left: 4px; } .pijl.links::after { transform: translate(-30%, -50%) rotate(45deg); }
-.pijl.rechts { right: 4px; } .pijl.rechts::after { transform: translate(-70%, -50%) rotate(-135deg); }
-.bollen { position: absolute; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; z-index: 2; }
-.bollen button { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #fff; background: transparent; padding: 0; cursor: pointer; }
-.bollen button.actief { background: #fff; }
-
-/* Versie 2: blokken onder elkaar */
-.blok { padding: 0 0 34px; text-align: center; }
-.blok img { width: 100%; height: 240px; object-fit: cover; display: block; }
-.blok p { font-size: 18px; line-height: 1.4; margin: 22px 26px 18px; }
-.lijn { height: 1px; background: rgba(46,42,40,.25); margin: 0 40px 34px; }
-
-.vervolg { padding: 30px 22px 60px; text-align: center; font-size: 16px; opacity: .7; }
+.vervolg { font: 12px/1.4 Arial, sans-serif; color: #555; background: #f7f2f2; text-align: center; padding: 10px 12px 40px; }

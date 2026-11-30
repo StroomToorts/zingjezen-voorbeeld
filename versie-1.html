@@ -2,50 +2,51 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=320">
 <meta name="robots" content="noindex, nofollow">
 <title>Voorbeeld versie 1</title>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="stijl.css">
 </head>
 <body>
-  <div class="label"><span>Voorbeeld, staat nog niet op je site</span><a href="versie-1.html" class="actief">Versie 1</a><a href="versie-2.html">Versie 2</a></div>
-  <header><h1>ZING JE ZEN</h1><div class="burger"><span></span><span></span><span></span></div></header>
-  <div class="intro">Bij Zing je Zen vind je ruimte om vrijer te zingen, je stem te ontdekken en samen met anderen muziek te beleven.</div>
+  <div class="label">Voorbeeld, nog niet op je site <a href="versie-1.html" class="actief">Versie 1</a><a href="versie-2.html">Versie 2</a></div>
+  <div class="noot">Bovenaan blijft je startpagina zoals nu (je menu en de grote foto met "Zing. Zijn."). Dit is het stuk daaronder.</div>
 
-  <div class="show" id="show">
-    <div class="dia zichtbaar"><img src="dia1.jpg" alt=""><p>Ontdek wat er mogelijk wordt wanneer zang, expressie en ontspanning samenkomen.</p><span class="knop">Ontdek Vrije Stem</span></div>
-    <div class="dia"><img src="dia2.jpg" alt=""><p>Samen zingen, luisteren, improviseren en creëren. Zonder partituur of prestatiedruk.</p><span class="knop">Ontdek Cirkel Zang</span></div>
-    <div class="dia"><img src="dia3.jpg" alt=""><p>Muziek, stem en klank als ontspanning en therapie</p><span class="knop">Ontdek Muzikale Relaxatie</span></div>
-    <button class="pijl links" aria-label="Vorige"></button>
-    <button class="pijl rechts" aria-label="Volgende"></button>
-    <div class="bollen"><button class="actief" aria-label="Dia 1"></button><button aria-label="Dia 2"></button><button aria-label="Dia 3"></button></div>
+  <div class="sectie" style="height:765px">
+    <h4 class="intro" style="font-weight:normal">&#8203;<br>Bij Zing je Zen vind je ruimte om<br>vrijer te zingen, je stem te ontdekken<br>en samen met anderen muziek te beleven.</h4>
+
+    <div class="show" id="show">
+      <div class="dia zichtbaar">
+        <img src="dia1.jpg" alt="">
+        <div class="t" style="left:29px;top:122px;width:260px">Ontdek wat er mogelijk wordt wanneer zang, expressie en ontspanning samenkomen.</div>
+        <div class="k" style="left:80px;top:243px;width:160px;height:55px">Ontdek Vrije Stem</div>
+      </div>
+      <div class="dia">
+        <img src="dia2.jpg" alt="">
+        <div class="t" style="left:22px;top:81px;width:270px">Samen zingen, luisteren, improviseren en creëren. Zonder partituur of prestatiedruk.</div>
+        <div class="k" style="left:22px;top:226px;width:275px;height:35px">Ontdek Cirkel Zang</div>
+      </div>
+      <div class="dia">
+        <img src="dia3.jpg" alt="">
+        <div class="t" style="left:20px;top:62px;width:280px">Muziek,stem en klank als ontspanning en therapie</div>
+        <div class="k" style="left:19px;top:353px;width:280px;height:50px">Ontdek Muzikale Relaxatie</div>
+      </div>
+      <button class="pijl links" aria-label="Vorige"><svg viewBox="0 0 21 41"><path d="M20.3 40.8 0 20.5 20.3.2l.7.7L1.3 20.5 21 40.1z"/></svg></button>
+      <button class="pijl rechts" aria-label="Volgende"><svg viewBox="0 0 21 41"><path d="M20.3 40.8 0 20.5 20.3.2l.7.7L1.3 20.5 21 40.1z"/></svg></button>
+      <button class="bol" style="left:137px" aria-label="Dia 1"></button>
+      <button class="bol" style="left:155px" aria-label="Dia 2"></button>
+      <button class="bol" style="left:173px" aria-label="Dia 3"></button>
+    </div>
   </div>
 
-  <div class="vervolg">Hieronder gaat je startpagina verder zoals nu (De vrouw achter Zing je zen, ...).</div>
+  <div class="vervolg">Hieronder gaat je startpagina verder zoals nu (je foto met "Over mij").</div>
 
 <script>
 (function () {
-  var show = document.getElementById('show');
-  var dias = show.querySelectorAll('.dia');
-  var bollen = show.querySelectorAll('.bollen button');
-  var nu = 0;
-  function toon(n) {
-    nu = (n + dias.length) % dias.length;
-    dias.forEach(function (d, i) { d.classList.toggle('zichtbaar', i === nu); });
-    bollen.forEach(function (b, i) { b.classList.toggle('actief', i === nu); });
-  }
-  show.querySelector('.links').addEventListener('click', function () { toon(nu - 1); });
-  show.querySelector('.rechts').addEventListener('click', function () { toon(nu + 1); });
-  bollen.forEach(function (b, i) { b.addEventListener('click', function () { toon(i); }); });
-  var startX = null;
-  show.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
-  show.addEventListener('touchend', function (e) {
-    if (startX === null) return;
-    var dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 40) toon(dx < 0 ? nu + 1 : nu - 1);
-    startX = null;
-  });
+  var dias = document.querySelectorAll('#show .dia'), nu = 0;
+  function toon(n) { nu = (n + dias.length) % dias.length; dias.forEach(function (d, i) { d.classList.toggle('zichtbaar', i === nu); }); }
+  document.querySelector('.pijl.links').addEventListener('click', function () { toon(nu - 1); });
+  document.querySelector('.pijl.rechts').addEventListener('click', function () { toon(nu + 1); });
+  document.querySelectorAll('.bol').forEach(function (b, i) { b.addEventListener('click', function () { toon(i); }); });
 })();
 </script>
 </body>
