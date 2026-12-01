@@ -1,0 +1,54 @@
+/* Kleuren en lettertype van zingjezen.be (Wix, november 2026). */
+@font-face { font-family: futura-light; src: url("https://static.parastorage.com/fonts/v2/8e5b5cbc-6ad9-49f7-aee7-4e5133c3ee4d/v1/futura-lt-w01-light.woff2") format("woff2"); unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+110, U+131; }
+@font-face { font-family: futura-light; src: url("https://static.parastorage.com/fonts/v2/8e5b5cbc-6ad9-49f7-aee7-4e5133c3ee4d/v1/futura-lt-w05-light.woff2") format("woff2"); unicode-range: U+100-10F, U+111-12B, U+12E-130, U+132-137, U+139-149, U+14C-151, U+154-15F, U+162-177, U+179-17C, U+218-21B; }
+
+:root {
+  --perzik: rgb(244,177,145);
+  --perzik-licht: rgb(250,222,206);
+  --licht: rgb(247,242,242);
+  --donker: rgb(55,59,77);
+  --tekst: rgb(30,30,30);
+  --rand: rgb(84,83,83);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--perzik); }
+body { margin: 0 auto; max-width: 720px; padding: 0 16px 60px; font-family: futura-light, "Century Gothic", sans-serif; color: var(--tekst); background: var(--perzik); font-size: 18px; line-height: 1.5; }
+
+.kop { text-align: center; padding: 28px 0 8px; }
+.kop h1 { font-weight: normal; font-size: 34px; line-height: 1.15; margin: 0 0 8px; }
+.ondertitel { margin: 0; font-size: 18px; }
+
+.blok { background: var(--licht); border-radius: 4px; padding: 18px 18px 20px; margin: 18px 0; }
+.blok h2 { font-weight: normal; font-size: 26px; line-height: 1.2; margin: 0 0 10px; }
+.blok h3 { font-weight: normal; font-size: 21px; margin: 18px 0 6px; }
+.blok p { margin: 0 0 10px; }
+.klein { font-size: 15px; color: #555; }
+
+/* Een zoekresultaat zoals in Google */
+.google { font-family: Arial, sans-serif; background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 10px 12px; margin: 6px 0 4px; }
+.google .site { font-size: 13px; color: #202124; }
+.google .adres { font-size: 12px; color: #4d5156; margin-bottom: 2px; overflow-wrap: anywhere; }
+.google .titel { font-size: 19px; line-height: 1.3; color: #1a0dab; }
+.google .beschrijving { font-size: 14px; line-height: 1.45; color: #4d5156; margin-top: 3px; }
+.etiket { font-size: 14px; letter-spacing: .5px; text-transform: uppercase; color: #555; margin-top: 14px; }
+
+/* Keuzes: een gekozen optie is gevuld */
+.keuzes { display: grid; gap: 8px; margin-top: 12px; }
+.keuze { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--rand); border-radius: 4px; padding: 10px 12px; background: #fff; cursor: pointer; }
+.keuze input { margin-top: 5px; accent-color: var(--donker); width: 18px; height: 18px; flex: none; }
+.keuze.gekozen { background: var(--donker); color: #fff; border-color: var(--donker); }
+
+label.veld { display: block; margin-top: 12px; font-size: 16px; }
+textarea, input[type=text] { width: 100%; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid var(--rand); border-radius: 4px; background: #fff; color: var(--tekst); margin-top: 4px; }
+textarea { resize: vertical; }
+
+.knop { font: inherit; font-size: 18px; background: var(--donker); color: #fff; border: 0; border-radius: 4px; padding: 12px 22px; cursor: pointer; }
+.knop:active { opacity: .8; }
+.melding { margin-top: 10px; font-size: 16px; }
+
+/* Bewerkstand voor Giorgo (alleen met ?bewerk in het adres) */
+#bewerkbalk { position: sticky; top: 0; z-index: 50; background: #2e2a28; color: #fff; font: 14px/1.3 Arial, sans-serif; padding: 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: center; margin: 0 -16px; }
+#bewerkbalk button { font: inherit; background: #fff; color: #2e2a28; border: 0; border-radius: 12px; padding: 4px 12px; cursor: pointer; }
+body.bewerk [data-tekst] { outline: 1px dashed #2e2a28; outline-offset: 2px; }
+body.bewerk [data-tekst].gewijzigd { background: #fff6c7; }

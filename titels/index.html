@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zing je Zen in Google: jouw mening</title>
+<link rel="stylesheet" href="stijl.css">
+</head>
+<body>
+<div id="bewerkbalk" hidden>
+  <span>Bewerkstand: klik op een tekst om hem aan te passen.</span>
+  <button type="button" id="bewerk-kopieer">Kopieer wijzigingen</button>
+  <button type="button" id="bewerk-wis">Wis wijzigingen</button>
+</div>
+
+<header class="kop">
+  <h1 data-tekst="kop.titel">Zing je Zen in Google</h1>
+  <p class="ondertitel" data-tekst="kop.ondertitel">Een voorstel om beter gevonden te worden, met plaats voor jouw mening</p>
+</header>
+
+<main>
+  <section class="blok">
+    <h2 data-tekst="uitleg.kop">Waarover gaat dit?</h2>
+    <p data-tekst="uitleg.p1">Als iemand iets zoekt in Google, krijgt die een lijst met resultaten. Bij elk resultaat staat een blauwe titel en daaronder twee regels uitleg. Die titel en die uitleg haalt Google uit je website, maar je kiest ze zelf, in de instellingen van Wix.</p>
+    <p data-tekst="uitleg.p2">Bij jouw site staat daar nu vooral "Zingjezen". Voor iemand die jou al kent, is dat prima. Maar wie jou nog niet kent en "zangworkshop voor een team" of "cirkelzang Brussel" zoekt, ziet niet meteen dat jij net dat aanbiedt. En Google zelf gebruikt die titel ook om te begrijpen waarover je pagina gaat.</p>
+    <p data-tekst="uitleg.p3">Daarom stel ik voor om die titels en die korte uitleg te herschrijven. Ik heb daarbij vooral aan groepen gedacht, omdat je me vertelde dat je die het liefst doet: teams, scholen, organisaties, vriendengroepen.</p>
+    <h3 data-tekst="uitleg.kop2">Wat verandert er wel en niet?</h3>
+    <p data-tekst="uitleg.p4">Op je website zelf verandert er niets: je teksten, foto's en menu blijven zoals ze zijn. Alleen wat Google toont, wordt anders. Het is ook geen toverformule: Google past dat pas na een paar weken aan, en het is één stap van de drie die ik in mijn mail beschreef. Maar het kost weinig werk, en ik kan het voor je doen.</p>
+  </section>
+
+  <section class="blok">
+    <h2 data-tekst="hoe.kop">Hoe werkt deze pagina?</h2>
+    <p data-tekst="hoe.p1">Hieronder zie je per pagina van je site hoe ze nu in Google verschijnt en hoe ze zou kunnen verschijnen. Per pagina kies je wat je het liefst hebt, en je kan er altijd een opmerking of vraag bij zetten. Onderaan staan nog een paar vragen van mij.</p>
+    <p data-tekst="hoe.p2">Wat je invult, onthoudt deze pagina in deze browser op je toestel, dus je kan ze tussendoor sluiten en later verder doen. Open ze dan wel op dezelfde manier opnieuw. Als je klaar bent, kopieer je je antwoorden met de knop onderaan en plak je ze in een antwoord op mijn mail.</p>
+  </section>
+
+  <div id="paginas"></div>
+
+  <section class="blok" id="vragen">
+    <h2 data-tekst="vragen.kop">Mijn vragen aan jou</h2>
+    <div id="vragenlijst"></div>
+  </section>
+
+  <section class="blok">
+    <h2 data-tekst="vrij.kop">Nog iets?</h2>
+    <p data-tekst="vrij.p1">Een vraag, een idee, iets wat je niet duidelijk vond: zet het hier.</p>
+    <textarea id="vrij" rows="4" aria-label="Nog iets"></textarea>
+  </section>
+
+  <section class="blok klaar">
+    <h2 data-tekst="klaar.kop">Klaar?</h2>
+    <p data-tekst="klaar.p1">Druk op de knop, en plak je antwoorden daarna in een antwoord op mijn mail.</p>
+    <button type="button" id="kopieer" class="knop">Kopieer mijn antwoorden</button>
+    <p id="kopieer-melding" class="melding" aria-live="polite" hidden></p>
+    <textarea id="kopie-reserve" rows="8" aria-label="Je antwoorden als tekst" hidden readonly></textarea>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
